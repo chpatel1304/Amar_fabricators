@@ -5,5 +5,12 @@ __pycache__
 
 # Env
 .env
+.venv/
 myvenv/
 venv/
+
+# Local Windows service & build artifacts
+.tools/
+logs/
+staticfiles/
+*.log

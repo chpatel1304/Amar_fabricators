@@ -4,11 +4,14 @@ charset-normalizer==3.3.2
 colorama==0.4.6
 debugpy==1.8.1
 Django==4.2.13
+dj-database-url>=2.1
+gunicorn>=22.0,<24.0
 idna==3.7
-mysqlclient==2.2.3
+psycopg2-binary>=2.9
 pytz==2024.1
 requests==2.31.0
 sqlparse==0.5.0
 urllib3==2.2.1
 Pillow==10.2.0  # Required for handling image files in Django
 PyPDF2==3.0.1  # Useful for handling PDF files
+whitenoise>=6.6
