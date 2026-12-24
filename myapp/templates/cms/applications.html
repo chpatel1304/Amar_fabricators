@@ -1,0 +1,35 @@
+{% extends 'cms/base.html' %}
+{% block title %}Job Applications{% endblock %}
+{% block content %}
+<div class="cms-topbar">
+  <div><h1>Job Applications</h1><p>Review candidates and download submitted resumes.</p></div>
+</div>
+<div class="cms-card">
+  <div class="cms-table-wrap">
+    <table class="cms-table">
+      <thead><tr><th>Candidate</th><th>Role Applied</th><th>Experience</th><th>CV</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for app in items %}
+        <tr>
+          <td><strong>{{ app.fullname }}</strong><br>{{ app.email }}<br>{{ app.phone }}</td>
+          <td>{{ app.role_applied|default:app.job }}</td>
+          <td style="max-width:260px;">{{ app.experience_summary|default:"—" }}</td>
+          <td>{% if app.cv %}<a href="{{ app.cv.url }}" target="_blank" class="cms-btn cms-btn-outline cms-btn-sm">Download CV</a>{% else %}—{% endif %}</td>
+          <td>
+            <form method="post" action="{% url 'cms_application_status' app.pk %}" style="display:flex; gap:6px;">
+              {% csrf_token %}
+              <select name="status" class="cms-input" style="padding:5px 8px; width:auto;">
+                {% for c in choices %}<option value="{{ c }}" {% if app.status == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+              </select>
+              <button type="submit" class="cms-btn cms-btn-dark cms-btn-sm">Update</button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" style="text-align:center; padding:26px;">No job applications yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

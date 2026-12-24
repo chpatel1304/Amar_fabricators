@@ -1,0 +1,59 @@
+{% extends 'phase2/base.html' %}
+{% block title %}Materials & Finishes Guide — {{ site.company_name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="{% url 'index' %}">Home</a> / Engineering / Materials &amp; Finishes</div>
+    <h1>Materials &amp; Surface Finishes Guide</h1>
+    <p>Verified alloys, international equivalents, welding compatibility, and corrosion-resistant coatings supported at our Vatva GIDC facility.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="filter-bar">
+      <a href="{% url 'materials' %}" class="filter-pill {% if not selected_family %}active{% endif %}">All Families</a>
+      {% for fam in families %}
+        <a href="{% url 'materials' %}?family={{ fam }}" class="filter-pill {% if selected_family|lower == fam|lower %}active{% endif %}">{{ fam }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="table-wrap">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>Material / Finish</th>
+            <th>Family</th>
+            <th>Equivalent Standards</th>
+            <th>Density</th>
+            <th>Key Properties</th>
+            <th>Welding / Process Notes</th>
+            <th>Typical Applications</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for m in materials %}
+          <tr>
+            <td><strong>{{ m.name }}</strong></td>
+            <td><span class="tag tag-copper">{{ m.family }}</span></td>
+            <td class="mono" style="font-size:12.5px;">{{ m.standards }}</td>
+            <td class="mono">{{ m.density_g_cm3|default:"—" }}</td>
+            <td style="font-size:13px;">{{ m.key_properties|default:"—" }}</td>
+            <td style="font-size:13px; color:var(--text-muted);">{{ m.welding_notes|default:"—" }}</td>
+            <td style="font-size:13px;">{{ m.typical_applications|default:"—" }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="7" style="text-align:center; padding:30px;">No materials found in this family.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+      <p style="margin:0; color:var(--text-muted); font-size:14px;">Need an estimate for a specific alloy plate, shaft, or pipe? Try our live calculator.</p>
+      <a href="{% url 'weight_calculator' %}" class="btn btn-dark btn-sm">Open Metal Weight Calculator <i class="fa-solid fa-calculator"></i></a>
+    </div>
+  </div>
+</section>
+{% endblock %}

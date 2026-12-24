@@ -1,0 +1,66 @@
+{% extends 'phase2/base.html' %}
+{% block title %}{{ capability.title }} — {{ site.company_name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="{% url 'index' %}">Home</a> / <a href="{% url 'capabilities' %}">Capabilities</a> / {{ capability.title }}</div>
+    {% if capability.spec_badge %}<span class="tag tag-copper" style="margin-bottom:14px; color:#fff; background:var(--copper);">{{ capability.spec_badge }}</span>{% endif %}
+    <h1>{{ capability.title }}</h1>
+    <p>{{ capability.short_summary }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap detail-grid">
+    <div>
+      <img src="{{ capability.get_image_url }}" alt="{{ capability.title }}" style="width:100%; height:380px; object-fit:cover; border:1px solid var(--border); margin-bottom:28px;">
+      <div class="detail-box">
+        <div class="eyebrow">Technical Overview</div>
+        <h2 style="font-family:var(--font-display); margin:0 0 14px;">Process Capabilities &amp; Scope</h2>
+        <div style="white-space:pre-line; color:var(--text);">{{ capability.description }}</div>
+
+        <div class="grid-2" style="margin-top:26px; padding-top:22px; border-top:1px solid var(--border);">
+          <div>
+            <div class="mono" style="font-size:11px; color:var(--text-muted); text-transform:uppercase;">Materials Supported</div>
+            <p style="margin:6px 0 0; font-weight:600;">{{ capability.materials }}</p>
+          </div>
+          <div>
+            <div class="mono" style="font-size:11px; color:var(--text-muted); text-transform:uppercase;">Applicable Standards</div>
+            <p style="margin:6px 0 0; font-weight:600;">{{ capability.standards }}</p>
+          </div>
+        </div>
+      </div>
+
+      {% if related_machines %}
+      <div style="margin-top:32px;">
+        <h3 style="font-family:var(--font-display); margin:0 0 14px;">Shopfloor Equipment for {{ capability.category }}</h3>
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead><tr><th>Machine</th><th>Envelope / Capacity</th><th>Tolerance</th><th>Qty</th></tr></thead>
+            <tbody>
+              {% for m in related_machines %}
+              <tr><td><strong>{{ m.name }}</strong></td><td class="mono">{{ m.capacity_spec }}</td><td class="mono">{{ m.accuracy_tolerance }}</td><td class="mono">{{ m.quantity }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    <aside class="detail-sidebar">
+      <div class="mono" style="color:var(--copper-bright); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:6px;">Engineering Desk</div>
+      <h3>Request a Quote for {{ capability.title }}</h3>
+      <p>Share your STEP / PDF / DWG drawing and estimated batch quantity for a rapid feasibility check and quote.</p>
+      <a href="{% url 'contact' %}?subject=RFQ:%20{{ capability.title|urlencode }}" class="btn btn-copper" style="width:100%; margin:12px 0;">Upload Drawing &amp; RFQ</a>
+      <a href="tel:{{ site.phone|cut:' ' }}" class="btn btn-outline-light" style="width:100%;">{{ site.phone }}</a>
+      <ul class="spec-list">
+        <li><span>Category</span><strong>{{ capability.category }}</strong></li>
+        <li><span>Standards</span><strong>{{ site.iso_certification }}</strong></li>
+        <li><span>Response SLA</span><strong>&lt; 24 Hours</strong></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+{% endblock %}

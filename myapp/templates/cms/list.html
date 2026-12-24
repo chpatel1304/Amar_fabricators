@@ -1,0 +1,48 @@
+{% extends 'cms/base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="cms-topbar">
+  <div>
+    <h1>{{ title }}</h1>
+    <p>{{ total }} record{{ total|pluralize }} stored in database.</p>
+  </div>
+  <a href="{% url 'cms_create' section %}" class="cms-btn cms-btn-primary">+ Add {{ singular }}</a>
+</div>
+
+<div class="cms-card">
+  <form method="get" style="display:flex; gap:10px; margin-bottom:18px; max-width:440px;">
+    <input type="text" name="q" value="{{ q }}" placeholder="Search {{ title|lower }}..." class="cms-input">
+    <button type="submit" class="cms-btn cms-btn-dark">Search</button>
+    {% if q %}<a href="{% url 'cms_list' section %}" class="cms-btn cms-btn-outline">Clear</a>{% endif %}
+  </form>
+
+  <div class="cms-table-wrap">
+    <table class="cms-table">
+      <thead>
+        <tr>
+          {% for h in headers %}<th>{{ h }}</th>{% endfor %}
+          <th style="text-align:right;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          {% for cell in row.cells %}
+            <td>{% if forloop.first %}<strong>{{ cell }}</strong>{% else %}{{ cell }}{% endif %}</td>
+          {% endfor %}
+          <td style="text-align:right; white-space:nowrap;">
+            <a href="{% url 'cms_edit' section row.id %}" class="cms-btn cms-btn-outline cms-btn-sm">Edit</a>
+            <form method="post" action="{% url 'cms_delete' section row.id %}" style="display:inline;" onsubmit="return confirm('Delete this {{ singular|lower }}?');">
+              {% csrf_token %}
+              <button type="submit" class="cms-btn cms-btn-danger cms-btn-sm">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="{{ headers|length|add:1 }}" style="text-align:center; padding:28px;">No records found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends 'cms/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="cms-topbar">
+  <div>
+    <h1>Operations Dashboard</h1>
+    <p>Manage Amar Fabricators Phase 2 website content, machinery inventory, and incoming leads.</p>
+  </div>
+  <div style="display:flex; gap:10px;">
+    <a href="{% url 'cms_create' 'projects' %}" class="cms-btn cms-btn-primary">+ Add Project</a>
+    <a href="{% url 'cms_create' 'capabilities' %}" class="cms-btn cms-btn-dark">+ Add Capability</a>
+  </div>
+</div>
+
+<div class="cms-stats">
+  <div class="cms-stat highlight"><span>New RFQs / Inquiries</span><strong>{{ stats.inquiries_new }}</strong></div>
+  <div class="cms-stat highlight"><span>New Job Applications</span><strong>{{ stats.applications_new }}</strong></div>
+  <div class="cms-stat highlight"><span>Pending Vendors</span><strong>{{ stats.vendors_pending }}</strong></div>
+  <div class="cms-stat"><span>Newsletter Subscribers</span><strong>{{ stats.subscribers }}</strong></div>
+  <div class="cms-stat"><span>Capabilities</span><strong>{{ stats.capabilities }}</strong></div>
+  <div class="cms-stat"><span>Machinery Units</span><strong>{{ stats.machines }}</strong></div>
+  <div class="cms-stat"><span>Projects</span><strong>{{ stats.projects }}</strong></div>
+  <div class="cms-stat"><span>Active Jobs</span><strong>{{ stats.jobs }}</strong></div>
+</div>
+
+<div class="cms-card">
+  <div class="cms-card-head">
+    <h2>RFQ Lead Pipeline</h2>
+    <a href="{% url 'cms_inquiries_export' %}" class="cms-btn cms-btn-outline cms-btn-sm">Export RFQs CSV</a>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px;">
+    {% for s in inquiries_by_status %}
+    <div>
+      <div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:6px;">
+        <strong>{{ s.label }}</strong>
+        <span style="font-family:var(--cms-mono); color:var(--cms-muted);">{{ s.count }} ({{ s.pct }}%)</span>
+      </div>
+      <div style="height:8px; background:#edeae3; border-radius:2px; overflow:hidden;">
+        <div style="height:100%; width:{{ s.pct }}%; background:var(--cms-copper);"></div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="cms-card">
+  <div class="cms-card-head">
+    <h2>Recent RFQs &amp; Inquiries</h2>
+    <a href="{% url 'cms_inquiries' %}" class="cms-btn cms-btn-outline cms-btn-sm">View All →</a>
+  </div>
+  <div class="cms-table-wrap">
+    <table class="cms-table">
+      <thead><tr><th>Name</th><th>Company</th><th>Subject</th><th>Email</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for item in recent_inquiries %}
+        <tr>
+          <td><strong>{{ item.fullname }}</strong></td>
+          <td>{{ item.company|default:"—" }}</td>
+          <td>{{ item.subject }}</td>
+          <td>{{ item.email }}</td>
+          <td><span class="cms-pill {{ item.status|lower }}">{{ item.status }}</span></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No inquiries yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+  <div class="cms-card">
+    <div class="cms-card-head">
+      <h2>Recent Job Applications</h2>
+      <a href="{% url 'cms_applications' %}" class="cms-btn cms-btn-outline cms-btn-sm">View All →</a>
+    </div>
+    <table class="cms-table">
+      <thead><tr><th>Candidate</th><th>Role</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for app in recent_applications %}
+        <tr><td><strong>{{ app.fullname }}</strong></td><td>{{ app.role_applied|default:"General" }}</td><td><span class="cms-pill {{ app.status|lower }}">{{ app.status }}</span></td></tr>
+        {% empty %}
+        <tr><td colspan="3">No applications yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cms-card">
+    <div class="cms-card-head">
+      <h2>Recent Vendor Requests</h2>
+      <a href="{% url 'cms_vendors' %}" class="cms-btn cms-btn-outline cms-btn-sm">View All →</a>
+    </div>
+    <table class="cms-table">
+      <thead><tr><th>Company</th><th>Supplies</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for v in recent_vendors %}
+        <tr><td><strong>{{ v.company_name }}</strong></td><td>{{ v.supply_category }}</td><td><span class="cms-pill {{ v.status|lower }}">{{ v.status }}</span></td></tr>
+        {% empty %}
+        <tr><td colspan="3">No vendor submissions yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

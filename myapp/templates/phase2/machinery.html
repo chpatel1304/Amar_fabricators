@@ -1,0 +1,56 @@
+{% extends 'phase2/base.html' %}
+{% block title %}Machinery & Equipment — {{ site.company_name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="{% url 'index' %}">Home</a> / Machinery Park</div>
+    <h1>Machinery &amp; Shopfloor Inventory</h1>
+    <p>{{ total_units }} active production &amp; inspection units engineered for medium-to-heavy fabrication, precision CNC machining, and CMM metrology.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="filter-bar">
+      <a href="{% url 'machinery' %}" class="filter-pill {% if not selected_department %}active{% endif %}">All Departments</a>
+      {% for dept in departments %}
+        <a href="{% url 'machinery' %}?department={{ dept }}" class="filter-pill {% if selected_department|lower == dept|lower %}active{% endif %}">{{ dept }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="table-wrap">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Machine / Cell Name</th>
+            <th>Department</th>
+            <th>Capacity / Work Envelope</th>
+            <th>Accuracy / Tolerance</th>
+            <th>Qty</th>
+            <th>Status</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for m in machines %}
+          <tr>
+            <td class="mono">{{ forloop.counter|stringformat:"02d" }}</td>
+            <td><strong>{{ m.name }}</strong></td>
+            <td><span class="tag">{{ m.department }}</span></td>
+            <td class="mono">{{ m.capacity_spec }}</td>
+            <td class="mono">{{ m.accuracy_tolerance }}</td>
+            <td class="mono">{{ m.quantity }}</td>
+            <td><span class="tag tag-copper">{{ m.status }}</span></td>
+            <td style="color:var(--text-muted); font-size:13px;">{{ m.notes|default:"—" }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="8" style="text-align:center; padding:30px;">No machines listed in this department yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

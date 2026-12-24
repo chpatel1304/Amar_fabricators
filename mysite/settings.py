@@ -26,7 +26,8 @@ SECRET_KEY = 'django-insecure-5us5he18%ep$y2sq36t@qcy4l0p!@&6huxq1_0%y(p(u21m#f_
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['127.0.0.1', '.pythonanywhere.com','localhost']
+ALLOWED_HOSTS = ['127.0.0.1', '.pythonanywhere.com', 'localhost', '192.168.1.25']
+CSRF_TRUSTED_ORIGINS = ['http://192.168.1.25:9001', 'http://127.0.0.1:9001', 'http://localhost:9001', 'http://127.0.0.1:8000', 'http://localhost:8000']
 
 
 # Application definition
@@ -64,6 +65,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'myapp.context_processors.site_context',
             ],
         },
     },

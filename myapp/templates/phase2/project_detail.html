@@ -1,0 +1,38 @@
+{% extends 'phase2/base.html' %}
+{% block title %}{{ project.title }} — {{ site.company_name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="{% url 'index' %}">Home</a> / <a href="{% url 'projects' %}">Projects</a> / {{ project.title }}</div>
+    {% if project.industry %}<span class="tag tag-copper" style="margin-bottom:12px; color:#fff; background:var(--copper);">{{ project.industry.name }}</span>{% endif %}
+    <h1>{{ project.title }}</h1>
+    <p>{{ project.summary }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap detail-grid">
+    <div>
+      <img src="{{ project.get_image_url }}" alt="{{ project.title }}" style="width:100%; height:400px; object-fit:cover; border:1px solid var(--border); margin-bottom:26px;">
+      <div class="detail-box">
+        <div class="eyebrow">Project Narrative</div>
+        <h2 style="font-family:var(--font-display); margin:0 0 12px;">Execution &amp; Engineering Scope</h2>
+        <div style="white-space:pre-line;">{{ project.details|default:project.summary }}</div>
+      </div>
+    </div>
+    <aside class="detail-sidebar">
+      <h3>Project Specifications</h3>
+      <ul class="spec-list">
+        <li><span>Sector</span><strong>{{ project.client_sector|default:"OEM Client" }}</strong></li>
+        <li><span>Location</span><strong>{{ project.location }}</strong></li>
+        <li><span>Year</span><strong>{{ project.year }}</strong></li>
+        <li><span>Material Grade</span><strong>{{ project.material }}</strong></li>
+        <li><span>Weight / Scale</span><strong>{{ project.weight_tonnage }}</strong></li>
+        <li><span>Processes</span><strong style="text-align:right; max-width:170px;">{{ project.processes_used }}</strong></li>
+      </ul>
+      <a href="{% url 'contact' %}?subject=Similar%20to:%20{{ project.title|urlencode }}" class="btn btn-copper" style="width:100%; margin-top:22px;">Request Similar Assembly</a>
+    </aside>
+  </div>
+</section>
+{% endblock %}

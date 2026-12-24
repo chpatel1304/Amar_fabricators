@@ -1,0 +1,37 @@
+{% extends 'phase2/base.html' %}
+{% block title %}Engineering Insights — {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="{% url 'index' %}">Home</a> / Insights</div>
+    <h1>Engineering Insights &amp; Technical Briefs</h1>
+    <p>Practical notes on heavy fabrication, welding automation, CNC machining tolerances, and CMM metrology.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="filter-bar">
+      <a href="{% url 'blog' %}" class="filter-pill {% if not selected_category %}active{% endif %}">All Topics</a>
+      {% for cat in categories %}
+        <a href="{% url 'blog' %}?category={{ cat }}" class="filter-pill {% if selected_category|lower == cat|lower %}active{% endif %}">{{ cat }}</a>
+      {% endfor %}
+    </div>
+    <div class="grid-3">
+      {% for post in posts %}
+      <article class="card">
+        <div class="card-img"><img src="{{ post.get_image_url }}" alt="{{ post.title }}"></div>
+        <div class="card-body">
+          <span class="tag tag-copper">{{ post.category }}</span>
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.excerpt }}</p>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="mono" style="font-size:11px; color:var(--text-muted);">{{ post.published_at }} · {{ post.read_time }}</span>
+            <a href="{% url 'blog_detail' post.slug %}" class="card-link">Read <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'cms/base.html' %}
+{% block title %}Site Settings & KPIs{% endblock %}
+{% block content %}
+<div class="cms-topbar">
+  <div>
+    <h1>Site Settings &amp; KPI Counters</h1>
+    <p>Update company contact details, hero messaging, and live homepage performance numbers.</p>
+  </div>
+</div>
+<div class="cms-card">
+  <form method="post">
+    {% csrf_token %}
+    <div class="cms-form-grid">
+      {% for field in form %}
+        <div class="cms-field" {% if field.name in 'address,map_embed_url,hero_subheadline' %}style="grid-column:1 / -1;"{% endif %}>
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}<div class="cms-errors">{{ field.errors }}</div>{% endif %}
+        </div>
+      {% endfor %}
+    </div>
+    <button type="submit" class="cms-btn cms-btn-primary">Save Settings</button>
+  </form>
+</div>
+{% endblock %}

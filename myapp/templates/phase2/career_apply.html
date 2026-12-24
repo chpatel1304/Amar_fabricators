@@ -1,0 +1,38 @@
+{% extends 'phase2/base.html' %}
+{% block title %}Apply: {{ job.title }} — {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="{% url 'index' %}">Home</a> / <a href="{% url 'career' %}">Careers</a> / Apply</div>
+    <span class="tag tag-copper" style="margin-bottom:12px; color:#fff; background:var(--copper);">{{ job.department }} · {{ job.job_type }}</span>
+    <h1>{{ job.title }}</h1>
+    <p>{{ job.location }} · {{ job.experience }} · {{ job.salary_note }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap detail-grid">
+    <div class="detail-box">
+      <h2 style="font-family:var(--font-display); margin:0 0 12px;">About This Role</h2>
+      <p>{{ job.description }}</p>
+      <h3 style="font-family:var(--font-display); margin:24px 0 10px;">Requirements</h3>
+      <ul>{% for req in job.requirement_list %}<li>{{ req }}</li>{% endfor %}</ul>
+      {% if job.benefit_list %}
+      <h3 style="font-family:var(--font-display); margin:24px 0 10px;">Benefits</h3>
+      <ul>{% for b in job.benefit_list %}<li>{{ b }}</li>{% endfor %}</ul>
+      {% endif %}
+    </div>
+    <div class="form-card">
+      <h3 style="font-family:var(--font-display); margin:0 0 16px;">Apply for {{ job.title }}</h3>
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-group"><label>Full Name *</label><input type="text" name="fullname" required class="form-control"></div>
+        <div class="form-group"><label>Email *</label><input type="email" name="email" required class="form-control"></div>
+        <div class="form-group"><label>Phone *</label><input type="tel" name="phone" required class="form-control"></div>
+        <div class="form-group"><label>Relevant Experience</label><textarea name="experience_summary" rows="3" class="form-control"></textarea></div>
+        <div class="form-group"><label>Upload CV *</label><input type="file" name="cv" required class="form-control"></div>
+        <button type="submit" class="btn btn-copper" style="width:100%;">Submit Application</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

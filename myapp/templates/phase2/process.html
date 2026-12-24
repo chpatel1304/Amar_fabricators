@@ -1,0 +1,21 @@
+{% extends 'phase2/base.html' %}
+{% block title %}Manufacturing Process — {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="{% url 'index' %}">Home</a> / Our Process</div>
+    <h1>6-Stage Precision Manufacturing Workflow</h1>
+    <p>Transparent, traceable, and milestone-driven execution from CAD drawing intake to seaworthy export dispatch.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap process-grid">
+    <div class="process-card"><div class="process-num">01</div><h3>Enquiry, Drawing Review &amp; RFQ</h3><p>Submit PDF, DWG, or STEP files. Our engineers evaluate tolerances, DFM improvements, welding codes, and provide a transparent commercial quotation within 24–48 hours.</p></div>
+    <div class="process-card"><div class="process-num">02</div><h3>Raw Material Sourcing &amp; MTC</h3><p>We procure certified Carbon Steel, SS 304/316L, and Aluminum plates/bars backed by Mill Test Certificates (EN 10204 3.1) for full batch traceability.</p></div>
+    <div class="process-card"><div class="process-num">03</div><h3>Cutting, Forming &amp; Welding</h3><p>CNC profile cutting, 1000T hydraulic press forming, and ASME/EN qualified GMAW, GTAW, SMAW, and 10-axis robotic TIG welding per approved WPS.</p></div>
+    <div class="process-card"><div class="process-num">04</div><h3>CNC Turning &amp; VMC Machining</h3><p>Post-weld stress relief followed by heavy CNC turning (up to Ø 1000mm) and VMC machining (2600 × 1500 × 800mm) to hold critical GD&amp;T datums.</p></div>
+    <div class="process-card"><div class="process-num">05</div><h3>Coating, NDT &amp; CMM Inspection</h3><p>Surface blasting, corrosion-resistant epoxy/PU coating, dye-penetrant/ultrasonic NDT where specified, and Portable CMM reports up to Ø 2400mm.</p></div>
+    <div class="process-card"><div class="process-num">06</div><h3>Packaging &amp; Global Dispatch</h3><p>VCI anti-corrosion protection, fumigated seaworthy wooden crating, full inspection dossiers, and timely domestic or international freight dispatch.</p></div>
+  </div>
+</section>
+{% endblock %}

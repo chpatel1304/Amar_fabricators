@@ -1,0 +1,54 @@
+{% extends 'phase2/base.html' %}
+{% block title %}Clients & Global Reach — {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="{% url 'index' %}">Home</a> / Clients &amp; Reach</div>
+    <h1>OEM Partners &amp; Supply Footprint</h1>
+    <p>Supporting engineering leaders across India and exporting precision-fabricated assemblies to industrial markets worldwide.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2 style="font-family:var(--font-display); margin:0 0 22px;">Client &amp; Partner Network</h2>
+    <div class="client-grid" style="margin-bottom:54px;">
+      {% for c in clients %}
+      <div class="client-box">{{ c.name }}{% if c.sector %}<small>{{ c.sector }}</small>{% endif %}</div>
+      {% endfor %}
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="eyebrow">Domestic Footprint</div>
+        <h2 style="font-family:var(--font-display); margin:0 0 16px;">Pan-India Industrial Hubs</h2>
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead><tr><th>City / Region</th><th>State</th><th>Deliveries</th></tr></thead>
+            <tbody>
+              {% for r in domestic_regions %}
+              <tr><td><strong>{{ r.location_name }}</strong> {% if r.is_hq %}<span class="tag tag-copper">HQ</span>{% endif %}</td><td>{{ r.state_or_country }}</td><td class="mono">{{ r.deliveries_count }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow">Global Exports</div>
+        <h2 style="font-family:var(--font-display); margin:0 0 16px;">International Export Markets</h2>
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead><tr><th>Destination Hub</th><th>Country / Region</th><th>Shipments</th></tr></thead>
+            <tbody>
+              {% for r in export_regions %}
+              <tr><td><strong>{{ r.location_name }}</strong></td><td>{{ r.state_or_country }}</td><td class="mono">{{ r.deliveries_count }}</td></tr>
+              {% empty %}
+              <tr><td colspan="3">Exporting worldwide to Europe, Middle East &amp; North America.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

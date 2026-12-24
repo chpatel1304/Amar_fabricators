@@ -1,0 +1,144 @@
+{% extends 'phase2/base.html' %}
+{% block title %}Metal Weight & Quote Estimator — {{ site.company_name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="{% url 'index' %}">Home</a> / Engineering Tools / Metal Weight Calculator</div>
+    <h1>Interactive Metal Weight Calculator</h1>
+    <p>Instantly estimate raw component weight, batch tonnage, and approximate surface area for epoxy/PU coating before sending an RFQ.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap detail-grid">
+    <div class="form-card">
+      <div class="eyebrow">Live Engineering Calculator</div>
+      <h2 style="font-family:var(--font-display); margin:0 0 20px;">Configure Part Dimensions</h2>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="calcShape">Section / Profile</label>
+          <select id="calcShape" class="form-control">
+            <option value="plate">Flat Plate / Sheet</option>
+            <option value="round">Round Bar / Shaft</option>
+            <option value="pipe">Hollow Pipe / Tube</option>
+            <option value="square">Square Bar</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="calcAlloy">Material Grade (Density g/cm³)</label>
+          <select id="calcAlloy" class="form-control">
+            <option value="7.85">Carbon Steel / IS 2062 (7.85)</option>
+            <option value="7.93">Stainless Steel 304 / 316L (7.93)</option>
+            <option value="7.85">Alloy Steel EN8 / EN24 (7.85)</option>
+            <option value="2.70">Aluminium 6061 / 5083 (2.70)</option>
+            <option value="8.50">Brass (8.50)</option>
+            <option value="8.96">Copper (8.96)</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="grpLength">
+          <label for="dimLength">Length (mm)</label>
+          <input type="number" id="dimLength" value="1000" min="1" step="any" class="form-control">
+        </div>
+        <div class="form-group" id="grpWidth">
+          <label for="dimWidth">Width / Side (mm)</label>
+          <input type="number" id="dimWidth" value="500" min="1" step="any" class="form-control">
+        </div>
+        <div class="form-group" id="grpThick">
+          <label for="dimThick">Thickness / Wall (mm)</label>
+          <input type="number" id="dimThick" value="12" min="0.5" step="any" class="form-control">
+        </div>
+        <div class="form-group" id="grpOD" style="display:none;">
+          <label for="dimOD">Outer Diameter Ø (mm)</label>
+          <input type="number" id="dimOD" value="200" min="1" step="any" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="dimQty">Batch Quantity (pcs)</label>
+          <input type="number" id="dimQty" value="10" min="1" step="1" class="form-control">
+        </div>
+      </div>
+
+      <p style="font-size:12.5px; color:var(--text-muted); margin-top:10px;">
+        <strong>Note:</strong> Theoretical mass calculation based on nominal material density. Final invoiced weight may vary slightly with mill tolerance and machining allowance.
+      </p>
+    </div>
+
+    <aside class="detail-sidebar">
+      <div class="mono" style="color:var(--copper-bright); font-size:11px; letter-spacing:0.1em; text-transform:uppercase;">Live Result</div>
+      <h3 style="margin-top:6px;">Estimated Weight Summary</h3>
+      <ul class="spec-list">
+        <li><span>Single Piece</span><strong id="outSingle" class="mono" style="font-size:18px; color:var(--copper-bright);">47.10 kg</strong></li>
+        <li><span>Total Batch</span><strong id="outTotal" class="mono" style="font-size:18px;">471.00 kg</strong></li>
+        <li><span>Metric Tons</span><strong id="outTons" class="mono">0.471 MT</strong></li>
+        <li><span>Approx. Surface Area</span><strong id="outArea" class="mono">1.036 m²/pc</strong></li>
+      </ul>
+      <a id="outQuoteBtn" href="{% url 'contact' %}" class="btn btn-copper" style="width:100%; margin-top:22px;">Request Quote With Specs <i class="fa-solid fa-arrow-right"></i></a>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  const shapeEl = document.getElementById('calcShape');
+  const alloyEl = document.getElementById('calcAlloy');
+  const lEl = document.getElementById('dimLength');
+  const wEl = document.getElementById('dimWidth');
+  const tEl = document.getElementById('dimThick');
+  const odEl = document.getElementById('dimOD');
+  const qEl = document.getElementById('dimQty');
+
+  function syncFields() {
+    const s = shapeEl.value;
+    document.getElementById('grpWidth').style.display = (s === 'plate' || s === 'square') ? 'flex' : 'none';
+    document.getElementById('grpThick').style.display = (s === 'plate' || s === 'pipe') ? 'flex' : 'none';
+    document.getElementById('grpOD').style.display = (s === 'round' || s === 'pipe') ? 'flex' : 'none';
+    calc();
+  }
+
+  function calc() {
+    const s = shapeEl.value;
+    const density = parseFloat(alloyEl.value) || 7.85; // g/cm3 -> kg/m3 = density * 1000
+    const L = Math.max(0, parseFloat(lEl.value) || 0) / 1000;
+    const W = Math.max(0, parseFloat(wEl.value) || 0) / 1000;
+    const T = Math.max(0, parseFloat(tEl.value) || 0) / 1000;
+    const OD = Math.max(0, parseFloat(odEl.value) || 0) / 1000;
+    const qty = Math.max(1, parseInt(qEl.value, 10) || 1);
+
+    let vol = 0; // m3
+    let area = 0; // m2
+    if (s === 'plate') {
+      vol = L * W * T;
+      area = 2 * (L * W + L * T + W * T);
+    } else if (s === 'square') {
+      vol = L * W * W;
+      area = 4 * L * W + 2 * W * W;
+    } else if (s === 'round') {
+      const r = OD / 2;
+      vol = Math.PI * r * r * L;
+      area = 2 * Math.PI * r * L + 2 * Math.PI * r * r;
+    } else if (s === 'pipe') {
+      const ro = OD / 2;
+      const ri = Math.max(0, ro - T);
+      vol = Math.PI * (ro * ro - ri * ri) * L;
+      area = 2 * Math.PI * ro * L;
+    }
+
+    const singleKg = vol * density * 1000;
+    const totalKg = singleKg * qty;
+    document.getElementById('outSingle').textContent = singleKg.toFixed(2) + ' kg';
+    document.getElementById('outTotal').textContent = totalKg.toFixed(2) + ' kg';
+    document.getElementById('outTons').textContent = (totalKg / 1000).toFixed(3) + ' MT';
+    document.getElementById('outArea').textContent = area.toFixed(3) + ' m²/pc';
+
+    const alloyText = alloyEl.options[alloyEl.selectedIndex].text.split(' (')[0];
+    const subj = `RFQ: ${qty}x ${alloyText} (${s}, est. ${totalKg.toFixed(1)} kg total)`;
+    document.getElementById('outQuoteBtn').href = `{% url 'contact' %}?subject=${encodeURIComponent(subj)}`;
+  }
+
+  [shapeEl, alloyEl, lEl, wEl, tEl, odEl, qEl].forEach(el => el.addEventListener('input', syncFields));
+  syncFields();
+</script>
+{% endblock %}

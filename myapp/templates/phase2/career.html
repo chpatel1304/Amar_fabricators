@@ -1,0 +1,58 @@
+{% extends 'phase2/base.html' %}
+{% load static %}
+{% block title %}Careers — {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="{% url 'index' %}">Home</a> / Careers</div>
+    <h1>Build Your Engineering Career With Us</h1>
+    <p>Join skilled machinists, ASME-qualified welders, quality engineers, and production planners at our Vatva GIDC facility.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div><div class="eyebrow">Open Positions</div><h2>Current Shopfloor &amp; Engineering Roles</h2></div>
+    </div>
+    <div class="grid-2" style="margin-bottom:56px;">
+      {% for job in jobs %}
+      <article class="detail-box">
+        <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <span class="tag tag-copper">{{ job.department }}</span>
+          <span class="tag">{{ job.job_type }}</span>
+        </div>
+        <h3 style="font-family:var(--font-display); font-size:22px; margin:12px 0 6px;">{{ job.title }}</h3>
+        <div class="mono" style="font-size:11.5px; color:var(--text-muted); margin-bottom:12px;">{{ job.location }} · {{ job.experience }}</div>
+        <p style="font-size:14.5px; color:var(--text-muted);">{{ job.summary }}</p>
+        <a href="{% url 'career_apply' job.id %}" class="btn btn-dark btn-sm">View &amp; Apply <i class="fa-solid fa-arrow-right"></i></a>
+      </article>
+      {% empty %}
+      <p>No active openings right now. Submit an open application below!</p>
+      {% endfor %}
+    </div>
+
+    <div class="detail-grid">
+      <div class="form-card">
+        <div class="eyebrow">Open Application</div>
+        <h2 style="font-family:var(--font-display); margin:0 0 18px;">Submit Your Resume</h2>
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          <div class="form-grid">
+            <div class="form-group"><label>Full Name *</label><input type="text" name="fullname" required class="form-control"></div>
+            <div class="form-group"><label>Phone Number *</label><input type="tel" name="phone" required class="form-control"></div>
+            <div class="form-group"><label>Email Address *</label><input type="email" name="email" required class="form-control"></div>
+            <div class="form-group"><label>Role / Department *</label><input type="text" name="role_applied" required class="form-control" placeholder="e.g. CNC VMC Operator"></div>
+            <div class="form-group full"><label>Experience Summary</label><textarea name="experience_summary" rows="3" class="form-control"></textarea></div>
+            <div class="form-group full"><label>Upload CV (PDF/DOC) *</label><input type="file" name="cv" required class="form-control"></div>
+          </div>
+          <button type="submit" class="btn btn-copper">Send Application</button>
+        </form>
+      </div>
+      <div>
+        <img src="{% static 'images/career-1.jpg' %}" alt="Amar Fabricators Team" style="width:100%; border:1px solid var(--border); margin-bottom:16px;">
+        <img src="{% static 'images/career-2.jpg' %}" alt="Modern Shopfloor" style="width:100%; border:1px solid var(--border);">
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

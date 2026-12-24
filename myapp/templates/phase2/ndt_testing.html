@@ -1,0 +1,53 @@
+{% extends 'phase2/base.html' %}
+{% block title %}NDT & Testing Center — {{ site.company_name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="{% url 'index' %}">Home</a> / Engineering / NDT &amp; Testing Center</div>
+    <h1>NDT, Metrology &amp; QA/QC Inspection Center</h1>
+    <p>Traceable non-destructive testing, Portable CMM dimensional verification, and third-party witness inspections engineered for Oil &amp; Gas, EV, and Export OEMs.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">01 / Testing Matrix</div>
+        <h2>NDT &amp; Dimensional Verification Capabilities</h2>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-bottom:48px;">
+      <table class="spec-table">
+        <thead>
+          <tr><th>Code</th><th>Inspection Method</th><th>What It Detects / Verifies</th><th>Applicable Codes</th><th>Execution</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono"><strong>CMM</strong></td><td><strong>Portable 3D Laser CMM</strong></td><td>GD&amp;T flatness, true position, bore concentricity up to Ø 2400 mm</td><td class="mono">ASME Y14.5 / ISO 1101</td><td><span class="tag tag-copper">In-House</span></td></tr>
+          <tr><td class="mono"><strong>VT</strong></td><td><strong>Visual Weld Inspection</strong></td><td>Weld profile, undercut, porosity, alignment &amp; fit-up checks</td><td class="mono">AWS D1.1 / ASME Sec V</td><td><span class="tag tag-copper">In-House</span></td></tr>
+          <tr><td class="mono"><strong>PT</strong></td><td><strong>Liquid Dye Penetrant (DP)</strong></td><td>Surface-breaking cracks on SS 304/316L &amp; Aluminium welds</td><td class="mono">ASME Sec V Art. 6</td><td><span class="tag">In-House / 3P</span></td></tr>
+          <tr><td class="mono"><strong>MT</strong></td><td><strong>Magnetic Particle Testing</strong></td><td>Surface &amp; near-surface flaws on carbon / alloy steel welds</td><td class="mono">ASME Sec V Art. 7</td><td><span class="tag">Certified Partner</span></td></tr>
+          <tr><td class="mono"><strong>UT</strong></td><td><strong>Ultrasonic Testing</strong></td><td>Subsurface volumetric defects in thick plate butt welds</td><td class="mono">ASME Sec V Art. 4</td><td><span class="tag">Certified Partner</span></td></tr>
+          <tr><td class="mono"><strong>RT</strong></td><td><strong>Radiographic Testing (X-Ray)</strong></td><td>Internal weld integrity for pressure &amp; critical offshore joints</td><td class="mono">ASME Sec VIII / V</td><td><span class="tag">NABL Lab Partner</span></td></tr>
+          <tr><td class="mono"><strong>DFT</strong></td><td><strong>Coating Thickness &amp; Adhesion</strong></td><td>Dry Film Thickness (microns), cross-hatch adhesion &amp; visual gloss</td><td class="mono">ISO 12944 / SSPC</td><td><span class="tag tag-copper">In-House</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">02 / Sample ITP Workflow</div>
+        <h2>Inspection &amp; Test Plan (Hold &amp; Witness Points)</h2>
+      </div>
+    </div>
+    <div class="grid-4">
+      <div class="process-card"><div class="process-num">H1</div><h3>Raw Material MTC</h3><p>Heat number verification &amp; EN 10204 3.1 Mill Test Certificate check prior to cutting.</p></div>
+      <div class="process-card"><div class="process-num">W2</div><h3>Fit-Up &amp; Welding</h3><p>Root gap, tack-weld geometry, approved WPS adherence &amp; welder qualification ID check.</p></div>
+      <div class="process-card"><div class="process-num">H3</div><h3>Machining &amp; CMM</h3><p>Single-setup CNC machining verification followed by digital Portable CMM report sign-off.</p></div>
+      <div class="process-card"><div class="process-num">W4</div><h3>Coating &amp; Dispatch</h3><p>Sa 2.5 blast check, epoxy/PU DFT reading, seaworthy crate check &amp; final QA dossier release.</p></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

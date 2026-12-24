@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}CMS Portal{% endblock %} — Amar Fabricators</title>
+  <link rel="icon" type="image/png" href="{% static 'images/amar-icon.png' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'css/cms.css' %}?v=3">
+</head>
+<body>
+  <div class="cms-shell">
+    <aside class="cms-sidebar">
+      <div class="cms-brand">
+        <div style="background:#fff; padding:4px; border-radius:3px; display:grid; place-items:center;">
+          <img src="{% static 'images/amar-icon.png' %}" alt="AFE" style="width:28px; height:28px; object-fit:contain;">
+        </div>
+        <div>
+          <strong>AMAR CMS</strong>
+          <span>Phase 2 Admin</span>
+        </div>
+      </div>
+
+      <nav class="cms-nav">
+        <div class="cms-nav-label">Overview</div>
+        <a href="{% url 'cms_dashboard' %}" class="{% if active_nav == 'dashboard' %}active{% endif %}"><span><i class="fa-solid fa-gauge-high"></i> &nbsp;Dashboard</span></a>
+        <a href="{% url 'cms_settings' %}" class="{% if active_nav == 'settings' %}active{% endif %}"><span><i class="fa-solid fa-sliders"></i> &nbsp;Site Settings &amp; KPIs</span></a>
+        <a href="{% url 'cms_account' %}" class="{% if active_nav == 'account' %}active{% endif %}"><span><i class="fa-solid fa-user-gear"></i> &nbsp;My Account</span></a>
+
+        <div class="cms-nav-label">Content</div>
+        <a href="{% url 'cms_list' 'capabilities' %}" class="{% if active_nav == 'capabilities' %}active{% endif %}"><span><i class="fa-solid fa-gears"></i> &nbsp;Capabilities</span></a>
+        <a href="{% url 'cms_list' 'machines' %}" class="{% if active_nav == 'machines' %}active{% endif %}"><span><i class="fa-solid fa-industry"></i> &nbsp;Machinery Park</span></a>
+        <a href="{% url 'cms_list' 'materials' %}" class="{% if active_nav == 'materials' %}active{% endif %}"><span><i class="fa-solid fa-layer-group"></i> &nbsp;Materials Guide</span></a>
+        <a href="{% url 'cms_list' 'downloads' %}" class="{% if active_nav == 'downloads' %}active{% endif %}"><span><i class="fa-solid fa-file-arrow-down"></i> &nbsp;Downloads</span></a>
+        <a href="{% url 'cms_list' 'projects' %}" class="{% if active_nav == 'projects' %}active{% endif %}"><span><i class="fa-solid fa-layer-group"></i> &nbsp;Projects</span></a>
+        <a href="{% url 'cms_list' 'industries' %}" class="{% if active_nav == 'industries' %}active{% endif %}"><span><i class="fa-solid fa-cubes"></i> &nbsp;Industries</span></a>
+        <a href="{% url 'cms_list' 'clients' %}" class="{% if active_nav == 'clients' %}active{% endif %}"><span><i class="fa-solid fa-handshake"></i> &nbsp;Clients &amp; OEMs</span></a>
+        <a href="{% url 'cms_list' 'regions' %}" class="{% if active_nav == 'regions' %}active{% endif %}"><span><i class="fa-solid fa-earth-asia"></i> &nbsp;Supply Regions</span></a>
+        <a href="{% url 'cms_list' 'blog' %}" class="{% if active_nav == 'blog' %}active{% endif %}"><span><i class="fa-solid fa-newspaper"></i> &nbsp;Insights / Blog</span></a>
+        <a href="{% url 'cms_list' 'faqs' %}" class="{% if active_nav == 'faqs' %}active{% endif %}"><span><i class="fa-solid fa-circle-question"></i> &nbsp;FAQs</span></a>
+        <a href="{% url 'cms_list' 'jobs' %}" class="{% if active_nav == 'jobs' %}active{% endif %}"><span><i class="fa-solid fa-briefcase"></i> &nbsp;Job Openings</span></a>
+
+        <div class="cms-nav-label">Inbox &amp; Leads</div>
+        <a href="{% url 'cms_inquiries' %}" class="{% if active_nav == 'inquiries' %}active{% endif %}">
+          <span><i class="fa-solid fa-inbox"></i> &nbsp;RFQs / Inquiries</span>
+          {% if cms_badges.inquiries %}<span class="cms-badge">{{ cms_badges.inquiries }}</span>{% endif %}
+        </a>
+        <a href="{% url 'cms_applications' %}" class="{% if active_nav == 'applications' %}active{% endif %}">
+          <span><i class="fa-solid fa-user-tie"></i> &nbsp;Job Applications</span>
+          {% if cms_badges.applications %}<span class="cms-badge">{{ cms_badges.applications }}</span>{% endif %}
+        </a>
+        <a href="{% url 'cms_vendors' %}" class="{% if active_nav == 'vendors' %}active{% endif %}">
+          <span><i class="fa-solid fa-truck"></i> &nbsp;Vendor Requests</span>
+          {% if cms_badges.vendors %}<span class="cms-badge">{{ cms_badges.vendors }}</span>{% endif %}
+        </a>
+        <a href="{% url 'cms_subscribers' %}" class="{% if active_nav == 'subscribers' %}active{% endif %}"><span><i class="fa-solid fa-envelope-open-text"></i> &nbsp;Newsletter</span></a>
+      </nav>
+
+      <div class="cms-sidebar-footer">
+        <a href="{% url 'index' %}" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> &nbsp;View Live Site</a>
+        <a href="{% url 'cms_logout' %}"><i class="fa-solid fa-right-from-bracket"></i> &nbsp;Sign Out ({{ request.user.username }})</a>
+      </div>
+    </aside>
+
+    <main class="cms-main">
+      {% if messages %}
+        {% for message in messages %}
+          <div class="cms-flash">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>

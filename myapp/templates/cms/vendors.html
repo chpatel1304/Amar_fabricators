@@ -1,0 +1,39 @@
+{% extends 'cms/base.html' %}
+{% block title %}Vendor Registrations{% endblock %}
+{% block content %}
+<div class="cms-topbar">
+  <div><h1>Vendor Registrations</h1><p>Approve suppliers and download GST / Udyam / brochure documents.</p></div>
+</div>
+<div class="cms-card">
+  <div class="cms-table-wrap">
+    <table class="cms-table">
+      <thead><tr><th>Company &amp; Contact</th><th>Supplies</th><th>Years</th><th>Documents</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for v in items %}
+        <tr>
+          <td><strong>{{ v.company_name }}</strong><br>{{ v.contact_person }}<br>{{ v.email }} · {{ v.phone }}</td>
+          <td>{{ v.supply_category }}</td>
+          <td>{{ v.years_in_business }} yrs</td>
+          <td style="white-space:nowrap;">
+            {% if v.gst_certificate %}<a href="{{ v.gst_certificate.url }}" target="_blank" class="cms-pill">GST</a>{% endif %}
+            {% if v.udyam_certificate %}<a href="{{ v.udyam_certificate.url }}" target="_blank" class="cms-pill">Udyam</a>{% endif %}
+            {% if v.brochure %}<a href="{{ v.brochure.url }}" target="_blank" class="cms-pill">Brochure</a>{% endif %}
+          </td>
+          <td>
+            <form method="post" action="{% url 'cms_vendor_status' v.pk %}" style="display:flex; gap:6px;">
+              {% csrf_token %}
+              <select name="status" class="cms-input" style="padding:5px 8px; width:auto;">
+                {% for c in choices %}<option value="{{ c }}" {% if v.status == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+              </select>
+              <button type="submit" class="cms-btn cms-btn-dark cms-btn-sm">Save</button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" style="text-align:center; padding:26px;">No vendor registrations yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

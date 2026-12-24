@@ -1,0 +1,29 @@
+{% extends 'cms/base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="cms-topbar">
+  <div>
+    <h1>{{ title }}</h1>
+    <p><a href="{% url 'cms_list' section %}" style="color:var(--cms-copper);">← Back to {{ list_title }}</a></p>
+  </div>
+</div>
+<div class="cms-card">
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="cms-form-grid">
+      {% for field in form %}
+        <div class="cms-field" {% if field.field.widget.input_type == None and field.name in 'description,details,content,answer,requirements,benefits' %}style="grid-column:1 / -1;"{% endif %}>
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<span class="cms-help">{{ field.help_text }}</span>{% endif %}
+          {% if field.errors %}<div class="cms-errors">{{ field.errors }}</div>{% endif %}
+        </div>
+      {% endfor %}
+    </div>
+    <div style="display:flex; gap:10px; margin-top:12px;">
+      <button type="submit" class="cms-btn cms-btn-primary">Save Changes</button>
+      <a href="{% url 'cms_list' section %}" class="cms-btn cms-btn-outline">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

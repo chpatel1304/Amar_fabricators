@@ -1,0 +1,31 @@
+{% extends 'phase2/base.html' %}
+{% block title %}Quality & ISO Compliance — {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="{% url 'index' %}">Home</a> / Quality &amp; Compliance</div>
+    <h1>Quality Assurance &amp; Standards</h1>
+    <p>Every weld, machined bore, and coated surface is verified against international engineering codes before leaving our Ahmedabad plant.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="grid-3" style="margin-bottom:44px;">
+      <div class="detail-box"><span class="tag tag-copper">QMS</span><h3 style="font-family:var(--font-display); margin:12px 0 8px;">ISO 9001:2015 Certified</h3><p style="margin:0; color:var(--text-muted);">Documented quality management covering incoming MTC checks, in-process stage inspection, and final release dossiers.</p></div>
+      <div class="detail-box"><span class="tag tag-copper">Welding</span><h3 style="font-family:var(--font-display); margin:12px 0 8px;">ASME Sec IX &amp; EN 9606</h3><p style="margin:0; color:var(--text-muted);">Approved Welding Procedure Specifications (WPS/PQR) and third-party qualified welders across GMAW, GTAW, and SMAW.</p></div>
+      <div class="detail-box"><span class="tag tag-copper">Metrology</span><h3 style="font-family:var(--font-display); margin:12px 0 8px;">Portable CMM (Ø 2400mm)</h3><p style="margin:0; color:var(--text-muted);">Laser-accurate 3D coordinate inspection for heavy fabricated frames, flanges, bearing housings, and GD&amp;T verification.</p></div>
+    </div>
+    <h2 style="font-family:var(--font-display); margin:0 0 18px;">Capability-to-Standard Matrix</h2>
+    <div class="table-wrap">
+      <table class="spec-table">
+        <thead><tr><th>Capability</th><th>Category</th><th>Materials</th><th>Standards Followed</th></tr></thead>
+        <tbody>
+          {% for cap in capabilities %}
+          <tr><td><strong>{{ cap.title }}</strong></td><td><span class="tag">{{ cap.category }}</span></td><td>{{ cap.materials }}</td><td class="mono">{{ cap.standards }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

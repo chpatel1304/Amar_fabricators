@@ -1,0 +1,12 @@
+{% extends 'phase2/base.html' %}
+{% block title %}404 Not Found — {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="section" style="text-align:center; padding:120px 0;">
+  <div class="wrap">
+    <div class="mono" style="font-size:64px; color:var(--copper); font-weight:600;">404</div>
+    <h1 style="font-family:var(--font-display); font-size:34px; margin:8px 0 12px;">Page Not Found</h1>
+    <p style="color:var(--text-muted); margin-bottom:28px;">The page you requested could not be located on this server.</p>
+    <a href="{% url 'index' %}" class="btn btn-copper">Back to Homepage</a>
+  </div>
+</section>
+{% endblock %}

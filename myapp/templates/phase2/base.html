@@ -1,0 +1,220 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ site.company_name }} — Precision Fabrication & CNC Machining{% endblock %}</title>
+  <link rel="icon" type="image/png" href="{% static 'images/amar-icon.png' %}">
+  <link rel="shortcut icon" type="image/png" href="{% static 'images/amar-icon.png' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'css/phase2.css' %}?v=9">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <div class="page-progress" id="pageProgress" aria-hidden="true"></div>
+  {% block preloader %}{% endblock %}
+  <!-- Top Utility Bar -->
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="topbar-left">
+        <span><span class="topbar-dot">●</span> {{ site.iso_certification|default:"ISO 9001:2015" }} Certified</span>
+        <span>EST. {{ site.established_year|default:"1984" }}</span>
+        <span>Vatva GIDC, Ahmedabad</span>
+      </div>
+      <div class="topbar-right">
+        <a href="{% url 'contact' %}"><i class="fa-solid fa-envelope"></i> {{ site.email }}</a>
+        <a href="{% url 'contact' %}"><i class="fa-solid fa-file-arrow-up"></i> Request Quote (RFQ)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="{% url 'index' %}" class="brand" aria-label="{{ site.company_name }}">
+        <img src="{% static 'images/amar-wordmark.jpg' %}" alt="Amar Fabricators & Engineers" style="height:46px; width:auto; object-fit:contain;">
+      </a>
+
+      <nav class="nav-links" id="mainNav">
+        <a href="{% url 'index' %}" class="{% if request.resolver_match.url_name == 'index' %}active{% endif %}">Home</a>
+        <a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a>
+        <a href="{% url 'capabilities' %}" class="{% if 'capabilit' in request.resolver_match.url_name %}active{% endif %}">Capabilities</a>
+        <a href="{% url 'machinery' %}" class="{% if request.resolver_match.url_name == 'machinery' %}active{% endif %}">Machinery</a>
+        <a href="{% url 'projects' %}" class="{% if 'project' in request.resolver_match.url_name %}active{% endif %}">Projects</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-btn">Engineering <i class="fa-solid fa-chevron-down" style="font-size:10px;"></i></button>
+          <div class="nav-dropdown-menu">
+            <a href="{% url 'weight_calculator' %}">Metal Weight Calculator</a>
+            <a href="{% url 'materials' %}">Materials &amp; Finishes Guide</a>
+            <a href="{% url 'ndt_testing' %}">NDT &amp; Testing Center</a>
+            <a href="{% url 'downloads' %}">Technical Downloads</a>
+            <a href="{% url 'quality' %}">Quality &amp; ISO Compliance</a>
+            <a href="{% url 'process' %}">Our 6-Step Process</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-btn">Company <i class="fa-solid fa-chevron-down" style="font-size:10px;"></i></button>
+          <div class="nav-dropdown-menu">
+            <a href="{% url 'clients' %}">Clients &amp; Export Reach</a>
+            <a href="{% url 'blog' %}">Insights / Blog</a>
+            <a href="{% url 'faq' %}">Technical FAQ</a>
+            <a href="{% url 'career' %}">Careers</a>
+            <a href="{% url 'vendor_registration' %}">Vendor Registration</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="{% url 'contact' %}" class="btn btn-copper btn-sm">Request Quote <i class="fa-solid fa-arrow-right"></i></a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  {% if messages %}
+  <div class="flash-stack">
+    {% for message in messages %}
+      <div class="flash {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Pre-Footer CTA Band -->
+  <section class="cta-band">
+    <div class="wrap cta-band-inner">
+      <div>
+        <div class="eyebrow" style="margin-bottom:10px;">READY TO BUILD?</div>
+        <h2>Have CAD Drawings or an Upcoming RFQ?</h2>
+        <p>Send us your drawings, material grades, and annual quantities. Our engineering desk responds with technical feasibility and commercial quotes within 24 business hours.</p>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="{% url 'contact' %}" class="btn btn-copper">Upload Drawing &amp; Get Quote</a>
+        <a href="mailto:{{ site.email }}" class="btn btn-outline-light"><i class="fa-solid fa-envelope"></i> {{ site.email }}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div style="background:#fff; padding:10px 14px; border-radius:3px; display:inline-block; margin-bottom:16px;">
+            <img src="{% static 'images/amar-wordmark.jpg' %}" alt="Amar Fabricators & Engineers" style="height:42px; width:auto; object-fit:contain;">
+          </div>
+          <p style="font-size:14px; margin:0 0 18px;">Manufacturing precision engineered fabrications, heavy CNC machined parts, and CMM-certified assemblies for global OEMs since {{ site.established_year }}.</p>
+          <div style="display:flex; gap:10px;">
+            <a href="mailto:{{ site.email }}" class="btn btn-outline-light btn-sm" style="padding:8px 12px;"><i class="fa-solid fa-envelope"></i> {{ site.email }}</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Capabilities</h4>
+          <ul>
+            {% for cap in nav_capabilities %}
+              <li><a href="{% url 'capability_detail' cap.slug %}">{{ cap.title }}</a></li>
+            {% endfor %}
+            <li><a href="{% url 'machinery' %}">Machine Park Inventory</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="{% url 'about' %}">About Us (Est. 1984)</a></li>
+            <li><a href="{% url 'projects' %}">Projects &amp; Portfolio</a></li>
+            <li><a href="{% url 'process' %}">Manufacturing Process</a></li>
+            <li><a href="{% url 'quality' %}">Quality &amp; Standards</a></li>
+            <li><a href="{% url 'materials' %}">Materials &amp; Finishes Guide</a></li>
+            <li><a href="{% url 'ndt_testing' %}">NDT &amp; Testing Center</a></li>
+            <li><a href="{% url 'weight_calculator' %}">Metal Weight Calculator</a></li>
+            <li><a href="{% url 'downloads' %}">Technical Downloads</a></li>
+            <li><a href="{% url 'clients' %}">Clients &amp; Global Reach</a></li>
+            <li><a href="{% url 'blog' %}">Engineering Insights</a></li>
+            <li><a href="{% url 'faq' %}">Technical FAQ</a></li>
+            <li><a href="{% url 'career' %}">Careers</a></li>
+            <li><a href="{% url 'vendor_registration' %}">Vendor Registration</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Plant &amp; Contact</h4>
+          <p style="font-size:13.5px; margin:0 0 8px;">{{ site.address }}</p>
+          <p style="font-size:13.5px; margin:0 0 8px;"><i class="fa-solid fa-clock" style="color:var(--copper-bright);"></i> {{ site.working_hours }}</p>
+          <iframe class="footer-map" src="{{ site.map_embed_url }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Amar Fabricators Location"></iframe>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© {% now "Y" %} {{ site.company_name }}. All rights reserved. <span class="mono" style="color:#6e737a; margin-left:8px;">[PHASE 2 DEMO]</span></div>
+        <div style="display:flex; gap:18px;">
+          <a href="{% url 'contact' %}">Contact / RFQ</a>
+          <a href="{% url 'faq' %}">FAQ</a>
+          <a href="{% url 'downloads' %}">Downloads</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('mainNav');
+    if (toggle && nav) {
+      toggle.addEventListener('click', () => nav.classList.toggle('open'));
+    }
+    // Butter-smooth staggered scroll reveal (never leaves divs stuck invisible)
+    const reveals = Array.from(document.querySelectorAll('.reveal'));
+    const revealInView = () => {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      reveals.forEach((el) => {
+        if (el.classList.contains('visible')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh + 40) el.classList.add('visible');
+      });
+    };
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            observer.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.01, rootMargin: '0px 0px 40px 0px' });
+      reveals.forEach(el => observer.observe(el));
+    }
+    window.addEventListener('scroll', revealInView, { passive: true });
+    window.addEventListener('load', revealInView);
+    revealInView();
+
+    // Clean top progress bar during internal navigation (zero opacity blink)
+    const progress = document.getElementById('pageProgress');
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href]');
+      if (!link) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      if (link.target === '_blank' || link.hasAttribute('download')) return;
+      const href = link.getAttribute('href');
+      if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('javascript:')) return;
+      try {
+        const dest = new URL(link.href, window.location.origin);
+        if (dest.origin !== window.location.origin) return;
+        if (dest.pathname === window.location.pathname && dest.search === window.location.search) return;
+        if (progress) progress.classList.add('active');
+      } catch (_) {}
+    });
+    window.addEventListener('pageshow', () => {
+      if (progress) { progress.classList.remove('active'); progress.style.width = '0'; }
+    });
+  </script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

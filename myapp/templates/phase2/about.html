@@ -1,0 +1,70 @@
+{% extends 'phase2/base.html' %}
+{% load static %}
+{% block title %}About Us — {{ site.company_name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="{% url 'index' %}">Home</a> / About Us</div>
+    <h1>Four Decades of Precision Engineering</h1>
+    <p>Founded in 1984 in Ahmedabad, Amar Fabricators &amp; Engineers is an ISO 9001:2015 certified partner specializing in medium-to-heavy fabricated assemblies and CNC machined components.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap detail-grid">
+    <div>
+      <div class="eyebrow">Our Heritage</div>
+      <h2 style="font-family:var(--font-display); font-size:32px; margin:0 0 18px;">Built on Craftsmanship, Modernized for Global OEMs</h2>
+      <p>We specialize in the manufacture and supply of engineering machinery parts produced strictly to client specifications and detailed drawings. With a vertically integrated in-house setup, we take full ownership from raw plate preparation to finished, coated, and CMM-verified assemblies.</p>
+      <p>Our facility handles carbon steel, corrosion-resistant stainless steel (SS 304 / 316L), and aluminum using qualified <strong>GMAW (MIG)</strong>, <strong>GTAW (TIG)</strong>, and <strong>SMAW</strong> welding procedures. All welders are third-party qualified as per <strong>ASME Section IX</strong> and <strong>EN 9606</strong> standards following approved WPS/PQR documentation.</p>
+      <p>Beyond fabrication and machining, we execute corrosion-resistant industrial painting aligned with customer specifications and export finished assemblies worldwide with seaworthy packaging and complete quality dossiers.</p>
+
+      <div class="grid-2" style="margin-top:32px;">
+        <div class="detail-box" style="padding:24px;">
+          <span class="tag tag-copper">Vision</span>
+          <h3 style="font-family:var(--font-display); margin:12px 0 8px;">Sustainable Precision</h3>
+          <p style="margin:0; font-size:14.5px; color:var(--text-muted);">Leading the way in sustainable, automated, and reliable manufacturing solutions for energy, mobility, and telecom infrastructure.</p>
+        </div>
+        <div class="detail-box" style="padding:24px;">
+          <span class="tag tag-copper">Mission</span>
+          <h3 style="font-family:var(--font-display); margin:12px 0 8px;">Extraordinary Execution</h3>
+          <p style="margin:0; font-size:14.5px; color:var(--text-muted);">Delivering zero-defect components on schedule through continuous investment in CNC machining, robotic welding, and metrology.</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <img src="{% static 'images/aboutus.png' %}" alt="Amar Fabricators Workshop" style="width:100%; border:1px solid var(--border); margin-bottom:20px;">
+      <div class="detail-sidebar" style="position:static;">
+        <h3>Company Credentials</h3>
+        <ul class="spec-list">
+          <li><span>Established</span><strong>{{ site.established_year }}</strong></li>
+          <li><span>Certification</span><strong>{{ site.iso_certification }}</strong></li>
+          <li><span>Welding Codes</span><strong>ASME / EN / WPS</strong></li>
+          <li><span>Materials</span><strong>CS · SS · Aluminium</strong></li>
+          <li><span>Max Press Force</span><strong>{{ site.kpi_capacity }}</strong></li>
+          <li><span>CMM Inspection</span><strong>{{ site.kpi_cmm }} Ø</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Milestones</div>
+        <h2>Growth Timeline (1984 – Present)</h2>
+      </div>
+    </div>
+    <div class="grid-4">
+      <div class="process-card"><div class="process-num">1984</div><h3>Foundation</h3><p>Established fabrication workshop in Vatva GIDC serving Gujarat's industrial machinery belt.</p></div>
+      <div class="process-card"><div class="process-num">2006</div><h3>Heavy Machining</h3><p>Expanded machine shop with heavy CNC turning and vertical milling centers for OEM assemblies.</p></div>
+      <div class="process-card"><div class="process-num">2016</div><h3>ISO 9001:2015</h3><p>Achieved ISO certification and ASME/EN third-party welder qualification for global exports.</p></div>
+      <div class="process-card"><div class="process-num">2025+</div><h3>Automation Era</h3><p>Integrating 10-Axis Robotic TIG Welding Cell and expanded Portable CMM metrology services.</p></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

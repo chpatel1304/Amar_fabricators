@@ -1,0 +1,42 @@
+{% extends 'phase2/base.html' %}
+{% block title %}Projects & Portfolio — {{ site.company_name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="{% url 'index' %}">Home</a> / Projects</div>
+    <h1>Projects &amp; Delivered Assemblies</h1>
+    <p>Filter our fabrication and machining case studies by industry sector to see materials, tonnage, and tolerances delivered.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="filter-bar">
+      <a href="{% url 'projects' %}" class="filter-pill {% if not selected_industry %}active{% endif %}">All Sectors</a>
+      {% for ind in industries %}
+        <a href="{% url 'projects' %}?industry={{ ind.slug }}" class="filter-pill {% if selected_industry == ind.slug %}active{% endif %}">{{ ind.name }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="grid-3">
+      {% for p in projects %}
+      <article class="card">
+        <div class="card-img">
+          <img src="{{ p.get_image_url }}" alt="{{ p.title }}">
+          {% if p.industry %}<span class="tag tag-dark">{{ p.industry.name }}</span>{% endif %}
+        </div>
+        <div class="card-body">
+          <div class="mono" style="font-size:11px; color:var(--text-muted);">{{ p.location }} · {{ p.year }} · {{ p.weight_tonnage }}</div>
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.summary }}</p>
+          <a href="{% url 'project_detail' p.slug %}" class="card-link">View Case Study <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+      {% empty %}
+      <p>No projects available for this industry filter.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'phase2/base.html' %}
+{% block title %}Technical FAQ — {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="{% url 'index' %}">Home</a> / FAQ</div>
+    <h1>Frequently Asked Technical Questions</h1>
+    <p>Answers regarding capacities, welding qualifications, material grades, CMM inspection, and export lead times.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap" style="max-width:920px;">
+    {% for group in faq_groups %}
+      <div style="margin-bottom:36px;">
+        <div class="eyebrow">{{ group.label }}</div>
+        {% for item in group.items %}
+          <details class="faq-item">
+            <summary>{{ item.question }}</summary>
+            <div class="faq-body">{{ item.answer }}</div>
+          </details>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'phase2/base.html' %}
+{% block title %}Contact & Request Quote — {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="{% url 'index' %}">Home</a> / Contact &amp; RFQ</div>
+    <h1>Request a Quote or Engineering Call</h1>
+    <p>Upload your CAD drawings (PDF, DWG, DXF, STEP, or image) and project specs for a prompt response from our Ahmedabad plant desk.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap detail-grid">
+    <div class="form-card">
+      <div class="eyebrow">RFQ / Inquiry Desk</div>
+      <h2 style="font-family:var(--font-display); margin:0 0 20px;">Send Project Specifications</h2>
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-grid">
+          <div class="form-group"><label>Your Name *</label><input type="text" name="fullname" required class="form-control"></div>
+          <div class="form-group"><label>Company Name</label><input type="text" name="company" class="form-control"></div>
+          <div class="form-group"><label>Work Email *</label><input type="email" name="email" required class="form-control"></div>
+          <div class="form-group"><label>Phone / WhatsApp</label><input type="tel" name="phone" class="form-control"></div>
+          <div class="form-group full"><label>Subject / Process</label><input type="text" name="subject" value="{{ pre_subject|default:'General Inquiry / RFQ' }}" class="form-control"></div>
+          <div class="form-group">
+            <label>Order / Batch Type</label>
+            <select name="batch_type" class="form-control">
+              <option value="Prototype / One-Off">Prototype / One-Off</option>
+              <option value="Low Volume Batch">Low Volume Batch (5–50 units)</option>
+              <option value="OEM Repeat Schedule">OEM Repeat Schedule</option>
+              <option value="Heavy Project / Skid">Heavy Project / Skid Assembly</option>
+            </select>
+          </div>
+          <div class="form-group" style="justify-content:center;">
+            <label style="display:flex; align-items:center; gap:10px; text-transform:none; letter-spacing:0; font-family:var(--font-body); font-size:13.5px; color:var(--text); cursor:pointer; margin-top:18px;">
+              <input type="checkbox" name="nda_requested" style="width:17px; height:17px; accent-color:var(--copper);">
+              Request Mutual NDA before sharing CAD files
+            </label>
+          </div>
+          <div class="form-group full"><label>Project Details, Material Grade &amp; Quantity *</label><textarea name="message" rows="5" required class="form-control" placeholder="Describe dimensions, material grade, welding/coating requirements, quantity, and target delivery date..."></textarea></div>
+          <div class="form-group full"><label>Attach Drawing / BOM (Optional — PDF, DWG, STEP, PNG)</label><input type="file" name="attachment" class="form-control"></div>
+        </div>
+        <button type="submit" class="btn btn-copper">Submit RFQ / Inquiry <i class="fa-solid fa-paper-plane"></i></button>
+      </form>
+    </div>
+
+    <aside class="detail-sidebar">
+      <h3>Plant Headquarters</h3>
+      <p>{{ site.address }}</p>
+      <ul class="spec-list">
+        <li><span>Phone</span><strong><a href="tel:{{ site.phone|cut:' ' }}">{{ site.phone }}</a></strong></li>
+        <li><span>Email</span><strong><a href="mailto:{{ site.email }}">{{ site.email }}</a></strong></li>
+        <li><span>Hours</span><strong style="text-align:right;">{{ site.working_hours }}</strong></li>
+      </ul>
+      <iframe class="footer-map" style="height:210px; margin-top:22px;" src="{{ site.map_embed_url }}" loading="lazy" title="Map"></iframe>
+    </aside>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'phase2/base.html' %}
+{% block title %}Vendor Registration — {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="{% url 'index' %}">Home</a> / Vendor Registration</div>
+    <h1>Become an Approved Supplier</h1>
+    <p>Register your organization for raw materials, NDT services, heat treatment, surface coating, CNC tooling, or export crating partnerships.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap" style="max-width:860px;">
+    <div class="form-card">
+      <div class="eyebrow">Supplier Onboarding</div>
+      <h2 style="font-family:var(--font-display); margin:0 0 22px;">Vendor Profile Form</h2>
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-grid">
+          <div class="form-group"><label>Company Name *</label><input type="text" name="company_name" required class="form-control"></div>
+          <div class="form-group"><label>Contact Person *</label><input type="text" name="contact_person" required class="form-control"></div>
+          <div class="form-group"><label>Phone Number *</label><input type="tel" name="phone" required class="form-control"></div>
+          <div class="form-group"><label>Email Address *</label><input type="email" name="email" required class="form-control"></div>
+          <div class="form-group"><label>What Do You Supply? *</label><input type="text" name="supply_category" required class="form-control" placeholder="e.g. SS Plates, NDT Services, Epoxy Paint"></div>
+          <div class="form-group"><label>Years in Business</label><input type="number" name="years_in_business" value="3" min="0" class="form-control"></div>
+          <div class="form-group full"><label>Company Profile &amp; Capabilities</label><textarea name="description" rows="4" class="form-control"></textarea></div>
+          <div class="form-group"><label>GST Certificate (Optional)</label><input type="file" name="gst_certificate" class="form-control"></div>
+          <div class="form-group"><label>Udyam / MSME Cert (Optional)</label><input type="file" name="udyam_certificate" class="form-control"></div>
+          <div class="form-group full"><label>Company Brochure / Catalogue (Optional)</label><input type="file" name="brochure" class="form-control"></div>
+        </div>
+        <button type="submit" class="btn btn-copper">Submit Vendor Registration</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

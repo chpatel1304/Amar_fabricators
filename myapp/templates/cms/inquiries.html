@@ -1,0 +1,47 @@
+{% extends 'cms/base.html' %}
+{% block title %}RFQs & Inquiries{% endblock %}
+{% block content %}
+<div class="cms-topbar">
+  <div><h1>RFQs &amp; Contact Inquiries</h1><p>Track incoming quotes, attached CAD drawings, and lead statuses.</p></div>
+  <a href="{% url 'cms_inquiries_export' %}" class="cms-btn cms-btn-primary">Export CSV</a>
+</div>
+<div style="display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;">
+  <a href="{% url 'cms_inquiries' %}" class="cms-btn cms-btn-sm {% if not status_filter %}cms-btn-dark{% else %}cms-btn-outline{% endif %}">All</a>
+  {% for c in choices %}
+    <a href="{% url 'cms_inquiries' %}?status={{ c }}" class="cms-btn cms-btn-sm {% if status_filter == c %}cms-btn-dark{% else %}cms-btn-outline{% endif %}">{{ c }}</a>
+  {% endfor %}
+</div>
+<div class="cms-card">
+  <div class="cms-table-wrap">
+    <table class="cms-table">
+      <thead><tr><th>Client</th><th>Subject &amp; Message</th><th>Drawing</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td><strong>{{ item.fullname }}</strong><br><span style="color:var(--cms-muted);">{{ item.company }}</span><br>{{ item.email }}<br>{{ item.phone }}</td>
+          <td><strong>{{ item.subject }}</strong><p style="margin:6px 0 0; color:var(--cms-muted);">{{ item.message }}</p></td>
+          <td>{% if item.attachment %}<a href="{{ item.attachment.url }}" target="_blank" class="cms-btn cms-btn-outline cms-btn-sm">Download</a>{% else %}—{% endif %}</td>
+          <td>
+            <form method="post" action="{% url 'cms_inquiry_status' item.pk %}" style="display:flex; gap:6px;">
+              {% csrf_token %}
+              <select name="status" class="cms-input" style="padding:5px 8px; width:auto;">
+                {% for c in choices %}<option value="{{ c }}" {% if item.status == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+              </select>
+              <button type="submit" class="cms-btn cms-btn-dark cms-btn-sm">Save</button>
+            </form>
+          </td>
+          <td>
+            <form method="post" action="{% url 'cms_inquiry_delete' item.pk %}" onsubmit="return confirm('Delete this inquiry?');">
+              {% csrf_token %}
+              <button type="submit" class="cms-btn cms-btn-danger cms-btn-sm">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" style="text-align:center; padding:26px;">No inquiries found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

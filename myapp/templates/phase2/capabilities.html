@@ -1,0 +1,42 @@
+{% extends 'phase2/base.html' %}
+{% block title %}Manufacturing Capabilities — {{ site.company_name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="{% url 'index' %}">Home</a> / Capabilities</div>
+    <h1>Manufacturing Capabilities</h1>
+    <p>Vertically integrated fabrication, forming, heavy CNC machining, robotic welding, special coating, and portable CMM inspection under one roof.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="filter-bar">
+      <a href="{% url 'capabilities' %}" class="filter-pill {% if not selected_category %}active{% endif %}">All Processes</a>
+      {% for cat in categories %}
+        <a href="{% url 'capabilities' %}?category={{ cat }}" class="filter-pill {% if selected_category|lower == cat|lower %}active{% endif %}">{{ cat }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="grid-3">
+      {% for cap in capabilities %}
+      <article class="card">
+        <div class="card-img">
+          <img src="{{ cap.get_image_url }}" alt="{{ cap.title }}">
+          {% if cap.spec_badge %}<span class="tag tag-dark">{{ cap.spec_badge }}</span>{% endif %}
+        </div>
+        <div class="card-body">
+          <span class="tag tag-copper">{{ cap.category }}</span>
+          <h3>{{ cap.title }}</h3>
+          <p>{{ cap.short_summary }}</p>
+          <a href="{% url 'capability_detail' cap.slug %}" class="card-link">View Full Specifications <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+      {% empty %}
+      <p>No capabilities found for this category.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

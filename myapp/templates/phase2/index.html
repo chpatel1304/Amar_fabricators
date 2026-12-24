@@ -1,0 +1,358 @@
+{% extends 'phase2/base.html' %}
+{% load static %}
+{% block title %}{{ site.company_name }} — Precision Fabrication & Heavy CNC Machining{% endblock %}
+
+{% block preloader %}
+<!-- Home-Only Editorial Shutter-Lift Preloader -->
+<div class="amar-loader" id="amarLoader" aria-hidden="true">
+  <div class="amar-loader-lockup">
+    <img src="{% static 'images/amar-icon.png' %}" alt="Amar Fabricators & Engineers" class="amar-loader-icon">
+    <div class="amar-loader-divider"></div>
+    <div class="amar-loader-text">
+      <div class="amar-loader-eyebrow">ISO 9001:2015 Certified · Est. 1984</div>
+      <div class="amar-loader-copy">
+        <span class="l1">Amar Fabricators &amp; Engineers</span>
+        <span class="l2">Forged in Precision. Built to Endure.</span>
+      </div>
+      <div class="amar-loader-sub">Heavy Fabrication · CNC Machining · 10-Axis Robotic TIG · Portable CMM</div>
+      <div class="amar-loader-loc">Vatva GIDC, Ahmedabad — Supplying Global OEMs</div>
+    </div>
+  </div>
+  <div class="amar-loader-foot">
+    <div class="amar-loader-bar"><i></i></div>
+    <div class="amar-loader-label">Loading Experience</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<!-- Asymmetric Editorial Industrial Split Hero -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">{{ site.hero_badge }}</div>
+      <h1>{{ site.hero_headline }}</h1>
+      <p class="lead">{{ site.hero_subheadline }}</p>
+      <div class="hero-cta">
+        <a href="{% url 'contact' %}" class="btn btn-copper">Request a Quote <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="{% url 'capabilities' %}" class="btn btn-outline-light">Explore Capabilities</a>
+      </div>
+      <div class="hero-meta-row">
+        <div class="hero-meta-item">
+          <strong>{{ site.kpi_years }}</strong>
+          <span>{{ site.kpi_years_label }}</span>
+        </div>
+        <div class="hero-meta-item">
+          <strong>{{ site.kpi_capacity }}</strong>
+          <span>{{ site.kpi_capacity_label }}</span>
+        </div>
+        <div class="hero-meta-item">
+          <strong>{{ site.kpi_cmm }}</strong>
+          <span>{{ site.kpi_cmm_label }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-frame">
+        <img src="{% static 'images/home-1.jpg' %}" alt="Amar Fabricators CNC & Heavy Fabrication Facility">
+      </div>
+      <div class="hero-spec-card">
+        <div class="label">Quality Standard</div>
+        <div class="val">{{ site.iso_certification }} · ASME / EN</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Live Technical Ticker Strip -->
+<div class="spec-strip">
+  <div class="spec-strip-track">
+    <span><i>■</i> CNC VMC 2600 × 1500 × 800 MM</span>
+    <span><i>■</i> 10-Axis Robotic TIG Welding Cell</span>
+    <span><i>■</i> CNC Turning up to Ø 1000 MM</span>
+    <span><i>■</i> 1000-Ton Hydraulic Press Forming</span>
+    <span><i>■</i> Portable CMM up to Ø 2400 MM</span>
+    <span><i>■</i> ASME &amp; EN Qualified Welders</span>
+    <span><i>■</i> Corrosion-Resistant Coating</span>
+    <span><i>■</i> Worldwide Export Packaging</span>
+    <!-- Repeat for seamless loop -->
+    <span><i>■</i> CNC VMC 2600 × 1500 × 800 MM</span>
+    <span><i>■</i> 10-Axis Robotic TIG Welding Cell</span>
+    <span><i>■</i> CNC Turning up to Ø 1000 MM</span>
+    <span><i>■</i> 1000-Ton Hydraulic Press Forming</span>
+    <span><i>■</i> Portable CMM up to Ø 2400 MM</span>
+    <span><i>■</i> ASME &amp; EN Qualified Welders</span>
+    <span><i>■</i> Corrosion-Resistant Coating</span>
+    <span><i>■</i> Worldwide Export Packaging</span>
+  </div>
+</div>
+
+<!-- Capabilities Grid -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">01 / Manufacturing Capabilities</div>
+        <h2>Complete In-House Fabrication<br>&amp; Precision Machining</h2>
+        <p>From raw plate cutting and heavy forming to robotic welding, 5-sided machining, industrial coating, and portable CMM inspection — all under one roof.</p>
+      </div>
+      <a href="{% url 'capabilities' %}" class="btn btn-outline">All Capabilities <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <div class="grid-3">
+      {% for cap in capabilities %}
+      <article class="card reveal">
+        <div class="card-img">
+          <img src="{{ cap.get_image_url }}" alt="{{ cap.title }}">
+          {% if cap.spec_badge %}<span class="tag tag-dark">{{ cap.spec_badge }}</span>{% endif %}
+        </div>
+        <div class="card-body">
+          <span class="tag tag-copper">{{ cap.category }}</span>
+          <h3>{{ cap.title }}</h3>
+          <p>{{ cap.short_summary }}</p>
+          <a href="{% url 'capability_detail' cap.slug %}" class="card-link">Technical Specs <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Dark KPI Band -->
+<section class="section-dark" style="padding: 56px 0;">
+  <div class="wrap">
+    <div class="kpi-band">
+      <div class="kpi-cell"><strong>{{ site.kpi_years }}</strong><span>{{ site.kpi_years_label }}</span></div>
+      <div class="kpi-cell"><strong>{{ site.kpi_projects }}</strong><span>{{ site.kpi_projects_label }}</span></div>
+      <div class="kpi-cell"><strong>{{ site.kpi_clients }}</strong><span>{{ site.kpi_clients_label }}</span></div>
+      <div class="kpi-cell"><strong>{{ site.kpi_capacity }}</strong><span>{{ site.kpi_capacity_label }}</span></div>
+      <div class="kpi-cell"><strong>{{ site.kpi_cmm }}</strong><span>{{ site.kpi_cmm_label }}</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Shopfloor / Machine Park Snapshot -->
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">02 / Shopfloor Infrastructure</div>
+        <h2>Key Machinery &amp; Envelope Capacity</h2>
+        <p>Built for medium-to-heavy engineering components requiring tight geometric tolerances and repeatable OEM quality.</p>
+      </div>
+      <a href="{% url 'machinery' %}" class="btn btn-dark">Full Machine Park <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>Machine / Cell</th>
+            <th>Department</th>
+            <th>Work Envelope / Capacity</th>
+            <th>Accuracy</th>
+            <th>Units</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for m in machines %}
+          <tr>
+            <td><strong>{{ m.name }}</strong></td>
+            <td><span class="tag">{{ m.department }}</span></td>
+            <td class="mono">{{ m.capacity_spec }}</td>
+            <td class="mono">{{ m.accuracy_tolerance }}</td>
+            <td class="mono">{{ m.quantity }}</td>
+            <td><span class="tag tag-copper">{{ m.status }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Industries We Serve -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">03 / Sectors Served</div>
+        <h2>Engineering Across Critical Industries</h2>
+        <p>Click any sector to view delivered assemblies, materials, and manufacturing processes.</p>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      {% for ind in industries %}
+      <a href="{% url 'projects' %}?industry={{ ind.slug }}" class="industry-tile reveal">
+        <img src="{{ ind.get_image_url }}" alt="{{ ind.name }}">
+        <div class="industry-tile-overlay">
+          <span class="mono" style="font-size:10.5px; color:var(--copper-bright); letter-spacing:0.1em; text-transform:uppercase;">View Projects →</span>
+          <h3>{{ ind.name }}</h3>
+          <p>{{ ind.tagline }}</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 6-Stage Process Overview -->
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">04 / Execution Workflow</div>
+        <h2>From CAD Drawing to Export Dispatch</h2>
+      </div>
+      <a href="{% url 'process' %}" class="btn btn-outline">See Full Process</a>
+    </div>
+    <div class="process-grid">
+      <div class="process-card reveal"><div class="process-num">01</div><h3>RFQ &amp; DFM Review</h3><p>Rapid drawing review, tolerance feasibility, material optimization, and commercial costing.</p></div>
+      <div class="process-card reveal"><div class="process-num">02</div><h3>Raw Material Traceability</h3><p>Mill test certificate (MTC) verified carbon steel, SS 304/316L, and aluminum stock.</p></div>
+      <div class="process-card reveal"><div class="process-num">03</div><h3>Forming &amp; Welding</h3><p>1000T hydraulic pressing, GMAW/GTAW/SMAW &amp; 10-axis robotic TIG welding per approved WPS.</p></div>
+      <div class="process-card reveal"><div class="process-num">04</div><h3>Precision CNC Machining</h3><p>CNC turning (Ø 1000mm) and VMC machining (2600×1500×800mm) for exact datum alignment.</p></div>
+      <div class="process-card reveal"><div class="process-num">05</div><h3>Coating &amp; CMM Inspection</h3><p>Corrosion-resistant industrial coating followed by Portable CMM dimensional verification.</p></div>
+      <div class="process-card reveal"><div class="process-num">06</div><h3>Export Packing &amp; Dispatch</h3><p>Seaworthy crating, complete quality dossiers, and on-time domestic &amp; global logistics.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Projects -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">05 / Case Studies</div>
+        <h2>Featured Assemblies &amp; Deliveries</h2>
+      </div>
+      <a href="{% url 'projects' %}" class="btn btn-outline">All Projects <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="grid-3">
+      {% for p in projects %}
+      <article class="card reveal">
+        <div class="card-img">
+          <img src="{{ p.get_image_url }}" alt="{{ p.title }}">
+          {% if p.industry %}<span class="tag tag-dark">{{ p.industry.name }}</span>{% endif %}
+        </div>
+        <div class="card-body">
+          <div class="mono" style="font-size:11px; color:var(--text-muted);">{{ p.location }} · {{ p.year }} · {{ p.weight_tonnage }}</div>
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.summary }}</p>
+          <a href="{% url 'project_detail' p.slug %}" class="card-link">Case Study <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Clients Strip -->
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:28px;">
+      <div>
+        <div class="eyebrow">06 / OEM Partners</div>
+        <h2>Trusted by Leading Industrial Brands</h2>
+      </div>
+      <a href="{% url 'clients' %}" class="btn btn-outline btn-sm">Clients &amp; Export Reach</a>
+    </div>
+    <div class="client-grid">
+      {% for c in clients %}
+      <div class="client-box">
+        {{ c.name }}
+        {% if c.sector %}<small>{{ c.sector }}</small>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Engineering Tools Promo Band -->
+<section class="section" style="padding-top: 20px;">
+  <div class="wrap">
+    <div class="grid-3">
+      <a href="{% url 'weight_calculator' %}" class="detail-box" style="border-top:3px solid var(--copper);">
+        <span class="tag tag-copper">Interactive Tool</span>
+        <h3 style="font-family:var(--font-display); margin:12px 0 6px;">Metal Weight Calculator →</h3>
+        <p style="margin:0; font-size:14px; color:var(--text-muted);">Calculate plate, shaft, pipe &amp; batch tonnage instantly with direct RFQ pre-fill.</p>
+      </a>
+      <a href="{% url 'materials' %}" class="detail-box" style="border-top:3px solid var(--obsidian);">
+        <span class="tag">Database</span>
+        <h3 style="font-family:var(--font-display); margin:12px 0 6px;">Materials &amp; Finishes Guide →</h3>
+        <p style="margin:0; font-size:14px; color:var(--text-muted);">Compare CS, SS 304/316L, EN8, Aluminium 5083 &amp; anti-corrosion coatings.</p>
+      </a>
+      <a href="{% url 'ndt_testing' %}" class="detail-box" style="border-top:3px solid var(--steel);">
+        <span class="tag">QA / QC</span>
+        <h3 style="font-family:var(--font-display); margin:12px 0 6px;">NDT &amp; Downloads Hub →</h3>
+        <p style="margin:0; font-size:14px; color:var(--text-muted);">Review RT/UT/MT/PT/CMM inspection matrix and sample ITP hold points.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Latest Engineering Insights -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">07 / Engineering Insights</div>
+        <h2>Technical Notes &amp; Industry Briefs</h2>
+      </div>
+      <a href="{% url 'blog' %}" class="btn btn-outline">All Articles</a>
+    </div>
+    <div class="grid-3">
+      {% for post in posts %}
+      <article class="card reveal">
+        <div class="card-img">
+          <img src="{{ post.get_image_url }}" alt="{{ post.title }}">
+        </div>
+        <div class="card-body">
+          <span class="tag tag-copper">{{ post.category }}</span>
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.excerpt }}</p>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="mono" style="font-size:11px; color:var(--text-muted);">{{ post.read_time }}</span>
+            <a href="{% url 'blog_detail' post.slug %}" class="card-link">Read <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter Strip -->
+<section class="section-dark" style="padding: 46px 0; border-top:1px solid var(--border-dark);">
+  <div class="wrap" style="display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap;">
+    <div>
+      <h3 style="font-family:var(--font-display); margin:0 0 4px; font-size:22px;">Quarterly Shopfloor &amp; Capacity Updates</h3>
+      <p style="margin:0; color:var(--text-light-muted); font-size:14px;">Get updates on new CNC additions, robotic welding cells, and fabrication standards.</p>
+    </div>
+    <form method="post" action="{% url 'newsletter_subscribe' %}" class="newsletter-form">
+      {% csrf_token %}
+      <input type="email" name="email" required placeholder="Enter work email address">
+      <button type="submit" class="btn btn-copper">Subscribe</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  (function() {
+    const loader = document.getElementById('amarLoader');
+    if (!loader) return;
+    let done = false;
+    const hideLoader = () => {
+      if (done) return;
+      done = true;
+      loader.classList.add('hide');
+      setTimeout(() => loader.remove(), 950);
+    };
+    setTimeout(hideLoader, 3000); // Exact 3-second shutter reveal
+  })();
+</script>
+{% endblock %}
